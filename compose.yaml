@@ -1,0 +1,20 @@
+services:
+  email-processor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: email-processor-app
+    ports:
+      - "8082:8080"
+    environment:
+      # Passing my application properties as environment variables
+      # Note: This is an example, make sure to use your actual properties
+      SPRING_MAIL_HOST: smtp.gmail.com
+      SPRING_MAIL_PORT: 587
+      SPRING_MAIL_USERNAME: djopiano@gmail.com
+      SPRING_MAIL_PASSWORD: uymv lwns qmyf dofs
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: true
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: true
+      DIRECTUS_API_URL: https://7c951c386e90.ngrok-free.app
+      DIRECTUS_API_TOKEN: SjT0-KM0H6mbYGv76cfVn2E1r7EcVqbm
+
